@@ -2,66 +2,80 @@ import Image from "next/image";
 import QRCode from "qrcode";
 import { site } from "@/lib/site";
 import { siteUrl } from "@/lib/url";
-import { Arcs } from "./Mark";
 import { Missing } from "./Missing";
 import { Phones } from "./Phones";
 
-const screens = [
-  { src: "/app/speak.webp", alt: "Marc Group app listening to a question, with a tap and speak button" },
-  { src: "/app/store.webp", alt: "Marc Group app store screen with price per pair and pairs in stock" },
-  { src: "/app/login.webp", alt: "Marc Group app sign-in screen asking for a mobile number" },
-];
+const steps = [
+  ["See what is in stock", "Every article shows how many pairs we hold."],
+  ["Order by the set", "Pick a size run, such as 6 to 10, and send it at any hour. Our office confirms it."],
+  ["Get it with its bill", "Goods leave with a GST bill, and your account stays open in the app."],
+] as const;
 
 export async function AppShow() {
   const base = siteUrl();
   const link = base ? `${base}/app` : null;
-  const qr = link ? await QRCode.toString(link, { type: "svg", margin: 0, errorCorrectionLevel: "M", color: { dark: "#1E1A16", light: "#0000" } }) : null;
+  const qr = link ? await QRCode.toString(link, { type: "svg", margin: 0, errorCorrectionLevel: "M", color: { dark: "#000000", light: "#0000" } }) : null;
 
   return (
-    <section id="app" className="app" data-tone="night">
+    <section id="app" className="app" data-tone="amber">
       <div className="wrap app-grid">
-        <Phones ring={<Arcs className="phones-ring text-marc" />}>
-          {screens.map((s) => (
-            <div key={s.src} className="phone">
-              <Image src={s.src} alt={s.alt} width={706} height={1557} sizes="(min-width: 1024px) 290px, 56vw" />
-            </div>
-          ))}
-        </Phones>
         <div className="app-words">
-          <h2>The godown, in your pocket</h2>
-          <p className="mt-5 max-w-[32em]">
-            Browse every article, see how many pairs we hold, order in sets and open your account. Sign in with your mobile number. There is no password to remember.
-          </p>
-
-          <div className="get">
-            <div className="get-ring">
-              <Arcs className="absolute inset-0 h-full w-full overflow-visible text-marc" />
-              {qr ? (
-                <div className="get-qr" role="img" aria-label={`QR code that opens ${link}`} dangerouslySetInnerHTML={{ __html: qr }} />
-              ) : (
-                <div className="get-qr grid place-items-center text-center text-[15px] leading-snug">
-                  <Missing>QR code appears once the domain is set</Missing>
+          <h2>Order from your counter</h2>
+          <ol>
+            {steps.map(([title, text], i) => (
+              <li key={title}>
+                <span aria-hidden="true">{i + 1}</span>
+                <div>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
                 </div>
-              )}
-            </div>
-            <div>
-              <p className="font-semibold">Scan with your phone camera, or tap to download.</p>
-              <a href="/app" className="btn btn-lit mt-4">
-                Download for Android
-              </a>
-              <p className="mt-4 text-[15px] leading-normal text-glow/80">
-                Version {site.app.version}, {site.app.size}. Android may ask you to allow the install the first time.
-              </p>
-              {link && (
-                <p className="mt-2 text-[15px]">
-                  Link to share:{" "}
-                  <a href="/app" className="link-lit break-all">
-                    {link.replace(/^https?:\/\//, "")}
-                  </a>
-                </p>
-              )}
-            </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <Phones>
+          <div className="phone">
+            <Image
+              src="/app/speak.webp"
+              alt="Marc Group app listening to a question, with a tap and speak button"
+              width={706}
+              height={1557}
+              sizes="(min-width: 1024px) 270px, 46vw"
+            />
           </div>
+          <div className="phone">
+            <Image
+              src="/app/store.webp"
+              alt="Marc Group app store screen with price per pair and pairs in stock"
+              width={706}
+              height={1557}
+              sizes="(min-width: 1024px) 330px, 56vw"
+            />
+          </div>
+        </Phones>
+        <div className="get">
+          {qr ? (
+            <div className="get-qr" role="img" aria-label={`QR code that opens ${link}`} dangerouslySetInnerHTML={{ __html: qr }} />
+          ) : (
+            <div className="get-qr grid place-items-center text-center text-[15px] leading-snug">
+              <Missing>QR code appears once the domain is set</Missing>
+            </div>
+          )}
+          <p className="get-scan">Scan with your phone camera</p>
+          <a href="/app" className="btn btn-ink">
+            Download for Android
+          </a>
+          <p className="get-note">
+            Version {site.app.version}, {site.app.size}. Android may ask you to allow the install.
+          </p>
+          {link && (
+            <p className="get-note">
+              Link to share:{" "}
+              <a href="/app" className="font-semibold break-all underline underline-offset-4">
+                {link.replace(/^https?:\/\//, "")}
+              </a>
+            </p>
+          )}
         </div>
       </div>
     </section>

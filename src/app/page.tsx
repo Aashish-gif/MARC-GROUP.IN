@@ -3,11 +3,10 @@ import { NeonWord } from "@/components/Close";
 import { About } from "@/components/About";
 import { Enquiry } from "@/components/Enquiry";
 import { Header } from "@/components/Header";
-import { Ride } from "@/components/Ride";
-import { Laces } from "@/components/Laces";
+import { Hero } from "@/components/Hero";
 import { Missing } from "@/components/Missing";
-import { Shelf } from "@/components/Shelf";
 import { Smooth } from "@/components/Smooth";
+import { Wall } from "@/components/Wall";
 import { articlesInStock } from "@/lib/catalogue";
 import { maps, prettyPhone, site, tel, whatsapp } from "@/lib/site";
 
@@ -21,11 +20,10 @@ export default async function Home() {
       <Smooth />
       <Header />
       <main id="main">
-        <Ride />
-        <About />
-        <Shelf count={count} />
-        <Laces />
+        <Hero />
+        <Wall count={count} />
         <AppShow />
+        <About />
         <section id="contact" className="contact" data-tone="night">
           <div className="wrap contact-grid">
             <div>
@@ -75,13 +73,13 @@ export default async function Home() {
               <p className="mt-3">{site.hours ?? <Missing>Opening hours</Missing>}</p>
             </div>
             <nav aria-label="Footer" className="flex flex-col items-start gap-1">
-              <a href="#how">How it works</a>
               <a href="#footwear">Footwear</a>
               <a href="#app">Customer app</a>
+              <a href="#about">About us</a>
               <a href="#contact">Contact</a>
             </nav>
           </div>
-          <p className="mt-14 text-[15px] text-glow/70">© 2026 Marc Group, Bardoli</p>
+          <p className="mt-10 text-[15px] text-white/70">© 2026 Marc Group, Bardoli</p>
         </div>
       </footer>
     </>

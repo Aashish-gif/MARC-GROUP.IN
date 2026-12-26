@@ -6,10 +6,9 @@ import { site, tel, whatsapp } from "@/lib/site";
 import { Mark, Word } from "./Mark";
 
 const links = [
-  ["#about", "About"],
-  ["#how", "How it works"],
   ["#footwear", "Footwear"],
   ["#app", "Customer app"],
+  ["#about", "About us"],
   ["#contact", "Contact"],
 ] as const;
 
@@ -40,7 +39,7 @@ export function Header() {
         el.dataset.away = String(t.direction === 1 && t.scroll() > innerHeight * 0.6);
       },
     });
-    const between = ScrollTrigger.create({ trigger: "#about", start: "top 40%", endTrigger: "#contact", end: "top 80%", onToggle: (t) => setQuick(t.isActive) });
+    const between = ScrollTrigger.create({ trigger: "#footwear", start: "top 40%", endTrigger: "#contact", end: "top 80%", onToggle: (t) => setQuick(t.isActive) });
     return () => {
       between.kill();
       tones.forEach((t) => t.kill());
@@ -79,14 +78,14 @@ export function Header() {
         <dialog ref={panel} className="menu" aria-label="Menu" onClose={() => setOpen(false)}>
           <div className="flex h-full flex-col">
             <div className="flex items-center justify-between">
-              <Mark className="w-[58px] text-filament" />
+              <Mark className="w-[58px] text-marc" />
               <button type="button" className="min-h-11 font-semibold" onClick={() => setOpen(false)}>
                 Close
               </button>
             </div>
             <nav className="mt-10 flex flex-col gap-1" aria-label="Menu">
               {links.map(([href, label]) => (
-                <a key={href} href={href} className="py-2 font-display text-[34px] leading-tight" onClick={() => setOpen(false)}>
+                <a key={href} href={href} className="py-2 font-display text-[30px] leading-tight" onClick={() => setOpen(false)}>
                   {label}
                 </a>
               ))}
@@ -99,7 +98,7 @@ export function Header() {
                 WhatsApp
               </a>
             </div>
-            <p className="mt-5 text-glow/80">{site.address[1]}</p>
+            <p className="mt-5 text-white/75">{site.address[1]}</p>
           </div>
         </dialog>
       </header>
