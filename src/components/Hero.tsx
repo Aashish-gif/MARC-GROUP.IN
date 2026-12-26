@@ -62,16 +62,16 @@ export function Hero() {
 
       const paint = () => {
         const s = Math.max(0, shoe);
-        const line = ease(0, 1.35, s);
-        const lit = ease(1.25, 2.3, s);
+        const line = ease(0, 0.95, s);
+        const lit = ease(0.8, 1.6, s);
         scene.draw({
           ...place,
           ptr,
           t,
-          ring: ease(0, 0.9, t),
+          ring: ease(0, 0.7, t),
           pow: flicker(t),
           line: line * 1.1 - 0.04,
-          lineOn: shoe < 0 ? 0 : 1 - ease(1.5, 2.6, s),
+          lineOn: shoe < 0 ? 0 : 1 - ease(1, 1.9, s),
           lit,
           hot: -2.4 + t * 0.55,
         });
@@ -80,9 +80,9 @@ export function Hero() {
         raf = requestAnimationFrame(frame);
         const gap = (now - last) / 1000;
         last = now;
-        const dt = Math.min(gap, 0.05);
+        const dt = Math.min(gap, 0.1);
         t += dt;
-        if (shoe >= 0 && t > 0.75) shoe += dt;
+        if (shoe >= 0 && t > 0.45) shoe += dt;
         // With nobody steering, the light wanders over the shoe by itself.
         if (now > aim.until) {
           aim.x = Math.sin(t * 0.42 - 0.6) * 0.95;

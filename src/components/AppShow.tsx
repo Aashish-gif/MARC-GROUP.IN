@@ -70,8 +70,8 @@ export async function AppShow() {
           </p>
           {link && (
             <p className="get-note">
-              Link to share:{" "}
-              <a href="/app" className="font-semibold break-all underline underline-offset-4">
+              Link to share:
+              <a href="/app" className="block font-semibold underline underline-offset-4">
                 {link.replace(/^https?:\/\//, "")}
               </a>
             </p>
