@@ -3,13 +3,19 @@
 import { useRef } from "react";
 import { gsap, MOTION, ScrollTrigger, useGSAP } from "@/lib/gsap";
 
-const reasons = [
-  ["See the stock before you order", "The app shows how many pairs of each article are in the godown, so you never order what is not there."],
-  ["Order when the shop is quiet", "Send your order from the counter, or at night after closing. Our office confirms it."],
-  ["One order fills the wall", "Sneakers, slip-ons, sandals, slippers and school shoes for men, women and children come from one place."],
-  ["Ask in your own language", "Speak or type in Hindi, Gujarati, Marathi or English, and the app finds the article for you."],
-  ["One clear account", "Every bill and every payment sits in one ledger that you can open at any time."],
-] as const;
+type Reason = readonly [title: string, text: string];
+/** Two reasons to a crossing: one on each side of the lace. */
+const reasons: Reason[][] = [
+  [
+    ["See the stock before you order", "The app shows how many pairs of each article are in the godown."],
+    ["Order when the shop is quiet", "Send it at night after closing. Our office confirms it."],
+  ],
+  [
+    ["One order fills the wall", "Sneakers, sandals, slippers and school shoes come from one place."],
+    ["Ask in your own language", "Speak or type in Hindi, Gujarati, Marathi or English."],
+  ],
+];
+const last: Reason = ["One clear account", "Every bill and every payment sits in one ledger that you can open at any time."];
 
 /** Reasons to buy from us, laced together like a shoe and tied at the end. */
 export function Laces() {
@@ -56,12 +62,14 @@ export function Laces() {
       <div className="wrap">
         <h2>Why shops tie up with us</h2>
         <ul>
-          {reasons.map(([title, text], i) => (
-            <li key={title} className="lace-row" data-side={i % 2 ? "right" : "left"}>
-              <div className="lace-words">
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </div>
+          {reasons.map((pair) => (
+            <li key={pair[0][0]} className="lace-row">
+              {pair.map(([title, text]) => (
+                <div key={title} className="lace-words">
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </div>
+              ))}
               <div className="lace" aria-hidden="true">
                 <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="cross">
                   <path className="under" pathLength={1} d="M100 0C96 34 4 66 0 100" />
@@ -86,6 +94,10 @@ export function Laces() {
             <i />
             <i />
           </div>
+        </div>
+        <div className="lace-words lace-last">
+          <h3>{last[0]}</h3>
+          <p>{last[1]}</p>
         </div>
       </div>
     </section>

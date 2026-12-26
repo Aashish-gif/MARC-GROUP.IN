@@ -33,7 +33,8 @@ export default async function Home() {
               <p className="mt-6 max-w-[27em]">Leave your details and we will call you back. If you would rather talk now, call or message us.</p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <a href={tel} className="btn btn-line">
-                  Call {prettyPhone(site.phone)}
+                  Call <span className="hidden sm:inline">&nbsp;{prettyPhone(site.phone)}</span>
+                  <span className="sm:hidden">&nbsp;us</span>
                 </a>
                 <a href={whatsapp("Hello Marc Group, I have a footwear shop and would like to order.")} className="btn btn-line" target="_blank" rel="noreferrer">
                   WhatsApp us

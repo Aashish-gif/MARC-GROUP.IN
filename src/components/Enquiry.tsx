@@ -82,7 +82,7 @@ export function Enquiry() {
 
   return (
     <form className="enquiry" onSubmit={send} noValidate>
-      <div className="grid gap-x-6 gap-y-5 sm:grid-cols-2">
+      <div className="grid grid-cols-2 gap-x-4 gap-y-5 sm:gap-x-6">
         {input("name", "Your name", { autoComplete: "name" })}
         {input("mobile", "Mobile number", { autoComplete: "tel-national", inputMode: "tel" })}
         {input("shop", "Shop name", { autoComplete: "organization" })}

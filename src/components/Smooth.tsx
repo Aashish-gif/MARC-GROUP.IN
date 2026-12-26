@@ -9,7 +9,7 @@ export function Smooth() {
   useEffect(() => {
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (still || !matchMedia("(pointer: fine)").matches) return;
-    const lenis = new Lenis({ lerp: 0.12, anchors: true, autoRaf: false });
+    const lenis = new Lenis({ lerp: 0.2, anchors: true, autoRaf: false });
     const tick = (t: number) => lenis.raf(t * 1000);
     lenis.on("scroll", ScrollTrigger.update);
     gsap.ticker.add(tick);

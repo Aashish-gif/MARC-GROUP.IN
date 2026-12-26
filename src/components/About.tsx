@@ -29,16 +29,18 @@ export function About() {
     <section ref={root} id="about" className="about" data-tone="day">
       <div className="wrap">
         <h2 className="mega">We buy from the makers so you can buy by the set</h2>
-        <div className="about-shoe" aria-hidden="true">
-          <i />
-          <Image src="/shoes/aisha-navy.webp" alt="" width={914} height={451} sizes="(min-width: 1024px) 62vw, 96vw" />
-        </div>
-        <div className="about-words">
-          <p>
-            Marc Group is a wholesale footwear house in Bardoli, near Surat. We trade as Marc Trading Company and New Marc Enterprise, and we supply shops with footwear for men,
-            women and children.
-          </p>
-          <p>We hold the stock ourselves. When you order, it leaves from our own godown.</p>
+        <div className="about-body">
+          <div className="about-shoe" aria-hidden="true">
+            <i />
+            <Image src="/shoes/aisha-navy.webp" alt="" width={914} height={451} sizes="(min-width: 1024px) 62vw, 96vw" />
+          </div>
+          <div className="about-words">
+            <p>
+              Marc Group is a wholesale footwear house in Bardoli, near Surat. We trade as Marc Trading Company and New Marc Enterprise, and we supply shops with footwear for men,
+              women and children.
+            </p>
+            <p>We hold the stock ourselves. When you order, it leaves from our own godown.</p>
+          </div>
         </div>
       </div>
     </section>

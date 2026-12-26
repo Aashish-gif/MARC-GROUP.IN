@@ -133,6 +133,8 @@ void main(){
 export type Stage = {
   /** Fetches the photos and words shown in the scene. Safe to call often. */
   load(): void;
+  /** Resolves once the shaders have compiled in the background. */
+  ready(): Promise<void>;
   draw(v: View): void;
   resize(w: number, h: number): void;
   destroy(): void;
@@ -155,18 +157,13 @@ export function createStage(canvas: HTMLCanvasElement, displayFont: string, wide
       gl.attachShader(p, sh);
     }
     gl.linkProgram(p);
-    if (!gl.getProgramParameter(p, gl.LINK_STATUS))
-      throw new Error(
-        `Night ride shader: ${
-          gl.getProgramInfoLog(p) ||
-          gl
-            .getAttachedShaders(p)
-            ?.map((s) => gl.getShaderInfoLog(s))
-            .join(" ")
-        }`,
-      );
     const at = new Map<string, WebGLUniformLocation | null>();
     return {
+      done: (flag: number) => gl.getProgramParameter(p, flag) as boolean,
+      /** Throws when the graphics chip refused the shader. */
+      check: () => {
+        if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(`Night ride shader: ${gl.getProgramInfoLog(p)}`);
+      },
       use: () => gl.useProgram(p),
       u: (n: string) => {
         if (!at.has(n)) at.set(n, gl.getUniformLocation(p, n));
@@ -312,7 +309,17 @@ export function createStage(canvas: HTMLCanvasElement, displayFont: string, wide
     return [(x * lens[0]) / w + lens[2], (y * lens[1]) / w + lens[3], w];
   };
 
+  const all = [pLine, pFace, pCard, pSky];
   return {
+    async ready() {
+      // Ask "finished yet?" now and then instead of making the page wait for the compiler.
+      const later = gl.getExtension("KHR_parallel_shader_compile");
+      while (later && !all.every((p) => p.done(later.COMPLETION_STATUS_KHR))) {
+        if (!alive) return;
+        await new Promise((f) => setTimeout(f, 30));
+      }
+      all.forEach((p) => p.check());
+    },
     load,
     resize(w, h) {
       W = canvas.width = w;
