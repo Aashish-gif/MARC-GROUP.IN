@@ -2,7 +2,7 @@
 
 Public website of Marc Group, wholesale footwear, Bardoli (Surat).
 
-Next.js, TypeScript, Tailwind, GSAP and Lenis. The lit shoe at the top is one WebGL2 shader written for this site (`src/lib/lit.ts`), without a 3D library. It reads the photo in `public/hero/shoe.webp` and its light map in `public/hero/map.webp`.
+Next.js, TypeScript, Tailwind, GSAP and Lenis. The line drawings are plain SVG (`src/lib/logo.ts`, `src/lib/scenes.ts`).
 
 ```bash
 npm install

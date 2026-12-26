@@ -1,14 +1,26 @@
 /** Pairs from the live catalogue. Only photos without another brand's logo are used here. */
-export type Shoe = { id: string; name: string; colour: string; who: "Men" | "Women" | "Kids"; sizes: string; kind: string; h: number; scale?: number };
+export type Shoe = {
+  id: string;
+  name: string;
+  colour: string;
+  sizes: string;
+  who: "Men" | "Women" | "Kids";
+  kind: string;
+  w: number;
+  h: number;
+  /** The way the toe points in the photo. */
+  toe: "left" | "right";
+  /** Relative size inside the ring. */
+  scale?: number;
+};
 
-/** Every photo is 760 wide. */
 export const shoes: Shoe[] = [
-  { id: "kusaka-navy", name: "Kusaka Slipon-105", colour: "Navy", who: "Men", sizes: "6 to 10", kind: "slip-on", h: 373 },
-  { id: "sofia-garnet", name: "Spyn Sofia-01", colour: "Garnet", who: "Women", sizes: "5 to 8", kind: "strap shoe", h: 380 },
-  { id: "ogyi-grey", name: "Ogyi-34", colour: "Grey", who: "Men", sizes: "40 to 45", kind: "sneaker", h: 397 },
-  { id: "sundae-rust", name: "Maimne Sundae-05", colour: "Rust", who: "Kids", sizes: "11 to 1", kind: "knit slip-on", h: 376 },
-  { id: "ogyi-brown", name: "Ogyi-37", colour: "Brown", who: "Men", sizes: "40 to 44", kind: "sneaker", h: 382 },
-  { id: "aisha-mauve", name: "Spyn Aisha-02", colour: "Mauve", who: "Women", sizes: "2 to 4", kind: "knit slip-on", h: 384 },
-  { id: "spy-blue", name: "Spyn SPY-08", colour: "Blue", who: "Kids", sizes: "6 to 11", kind: "knit slip-on", h: 344 },
-  { id: "huma-beige", name: "Gaurav Huma-867", colour: "Beige", who: "Women", sizes: "5 to 8", kind: "slide", h: 669, scale: 0.72 },
+  { id: "kusaka-navy", name: "Kusaka Slipon-105", colour: "Navy", sizes: "6 to 10", who: "Men", kind: "Slip-on", w: 953, h: 460, toe: "left" },
+  { id: "sofia-garnet", name: "Spyn Sofia-01", colour: "Garnet", sizes: "5 to 8", who: "Women", kind: "Strap shoe", w: 934, h: 459, toe: "left" },
+  { id: "ogyi-grey", name: "Ogyi-34", colour: "Grey", sizes: "40 to 45", who: "Men", kind: "Sneaker", w: 877, h: 450, toe: "left" },
+  { id: "sundae-rust", name: "Maimne Sundae-05", colour: "Rust", sizes: "11 to 1", who: "Kids", kind: "Knit slip-on", w: 1227, h: 599, toe: "left" },
+  { id: "huma-beige", name: "Gaurav Huma-867", colour: "Beige", sizes: "5 to 8", who: "Women", kind: "Slide", w: 1058, h: 930, toe: "left", scale: 0.74 },
+  { id: "ogyi-brown", name: "Ogyi-37", colour: "Brown", sizes: "40 to 44", who: "Men", kind: "Sneaker", w: 893, h: 441, toe: "right" },
+  { id: "aisha-mauve", name: "Spyn Aisha-02", colour: "Mauve", sizes: "2 to 4", who: "Women", kind: "Knit slip-on", w: 908, h: 451, toe: "left" },
+  { id: "spy-blue", name: "Spyn SPY-08", colour: "Blue", sizes: "6 to 11", who: "Kids", kind: "Knit slip-on", w: 849, h: 376, toe: "left" },
 ];
