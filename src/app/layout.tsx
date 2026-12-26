@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Julius_Sans_One, Plus_Jakarta_Sans } from "next/font/google";
+import { siteUrl } from "@/lib/url";
 import "./globals.css";
 
 const display = Julius_Sans_One({ weight: "400", subsets: ["latin"], variable: "--font-julius" });
@@ -10,7 +11,7 @@ const description =
   "Marc Group supplies shops with footwear for men, women and children from its own godown in Bardoli, Surat. See live stock, order by the set and keep your account in the Marc Group app.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  metadataBase: new URL(siteUrl() ?? "http://localhost:3000"),
   title,
   description,
   openGraph: { title, description, type: "website", locale: "en_IN", siteName: "Marc Group" },
