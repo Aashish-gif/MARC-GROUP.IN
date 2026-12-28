@@ -70,8 +70,30 @@ export default async function Home() {
                   {prettyPhone(site.phone)}
                 </a>
               </p>
-              <p>{site.email ?? <Missing>Email</Missing>}</p>
-              <p className="mt-3">{site.hours ?? <Missing>Opening hours</Missing>}</p>
+              <p>
+                {site.email ? (
+                  <a href={`mailto:${site.email}`} className="hover:underline">
+                    {site.email}
+                  </a>
+                ) : (
+                  <Missing>Email</Missing>
+                )}
+              </p>
+              {site.social.map((s) => (
+                <p key={s.name}>
+                  <a href={s.href} className="link-lit" target="_blank" rel="noreferrer">
+                    {s.name}
+                  </a>
+                </p>
+              ))}
+              <dl className="mt-3">
+                {site.hours.map((h) => (
+                  <div key={h.days}>
+                    <dt className="inline">{h.days}: </dt>
+                    <dd className="inline">{h.time}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
             <nav aria-label="Footer" className="flex flex-col items-start gap-1">
               <a href="#how">How it works</a>

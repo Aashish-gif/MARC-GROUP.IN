@@ -7,11 +7,15 @@ export const site = {
   /** From the Marc Trading Company tax invoice. Confirm before launch. */
   phone: "7863839225",
   whatsapp: "7863839225",
-  email: null as string | null,
+  email: "marctrading786@gmail.com" as string | null,
   firms: ["Marc Trading Company", "New Marc Enterprise"],
   address: ["42/6, Opp. Keshar Kunj, Canal Road", "Bardoli, Dist. Surat, Gujarat 394601"],
   since: null as string | null,
-  hours: null as string | null,
+  hours: [
+    { days: "Monday to Saturday", time: "10 am to 7 pm" },
+    { days: "Sunday", time: "10 am to 2 pm" },
+  ],
+  social: [{ name: "Instagram", href: "https://www.instagram.com/marc_group_bardoli/" }],
   app: { version: "1.1.1", size: "33 MB" },
 };
 
